@@ -129,7 +129,30 @@ def login(auth: AuthRequest):
     except Exception as e:
         raise HTTPException(status_code=401, detail="Invalid email or password.")
 
+class ForgotPasswordRequest(BaseModel):
+    email: str
 
+@app.post("/forgot-password")
+def forgot_password(req: ForgotPasswordRequest):
+    try:
+        supabase.auth.reset_password_for_email(
+            req.email,
+            {"redirect_to": "https://smartfit-ai-frontend.vercel.app/reset-password"}
+        )
+        return {"message": "Password reset email sent. Please check your inbox."}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+        
+class UpdatePasswordRequest(BaseModel):
+    new_password: str
+
+@app.post("/update-password")
+def update_password(req: UpdatePasswordRequest, user_id: str = Depends(get_current_user)):
+    try:
+        supabase.auth.admin.update_user_by_id(user_id, {"password": req.new_password})
+        return {"message": "Password updated successfully"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 @app.post("/analyze")
 async def analyze_cv(
