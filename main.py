@@ -24,8 +24,10 @@ client = genai.Client(api_key=api_key)
 
 # Set up Supabase client
 supabase_url = os.getenv("SUPABASE_URL")
-supabase_key = os.getenv("SUPABASE_KEY")
-supabase = create_client(supabase_url, supabase_key)
+# supabase_key = os.getenv("SUPABASE_KEY")
+# supabase = create_client(supabase_url, supabase_key)
+supabase_service_key = os.getenv("SUPABASE_SERVICE_KEY")
+supabase = create_client(supabase_url, supabase_service_key)
 
 # Create the FastAPI application instance
 app = FastAPI()
