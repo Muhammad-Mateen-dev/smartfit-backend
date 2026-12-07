@@ -31,4 +31,4 @@ SUPABASE_KEY=your_key
 
 
 ## Made by
-MateenX-Studio
+Muhammad Mateen
