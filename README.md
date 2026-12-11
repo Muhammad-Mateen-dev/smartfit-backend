@@ -31,4 +31,8 @@ SUPABASE_KEY=your_key
 
 
 ## Made by
+<<<<<<< HEAD
 Muhammad Mateen
+=======
+Muhammad Mateen
+>>>>>>> 113da38937e165f671f638353fc2d0ad37848017
